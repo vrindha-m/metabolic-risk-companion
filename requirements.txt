@@ -1,0 +1,14 @@
+numpy
+pandas
+scipy
+scikit-learn
+xgboost
+shap
+torch
+pytest
+django
+anthropic
+torchvision
+pillow
+rapidocr-onnxruntime
+openpyxl

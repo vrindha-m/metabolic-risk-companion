@@ -1,0 +1,48 @@
+{
+  "CVD (heart.csv)": {
+    "RandomForest": {
+      "accuracy": 0.8177,
+      "precision": 0.8336,
+      "recall": 0.7524,
+      "f1": 0.7873,
+      "roc_auc": 0.906
+    },
+    "XGBoost": {
+      "accuracy": 0.8046,
+      "precision": 0.8199,
+      "recall": 0.7378,
+      "f1": 0.7733,
+      "roc_auc": 0.886
+    },
+    "SoftVoting(RF+XGB)": {
+      "accuracy": 0.8179,
+      "precision": 0.8294,
+      "recall": 0.7601,
+      "f1": 0.791,
+      "roc_auc": 0.897
+    }
+  },
+  "Diabetes (Pima)": {
+    "RandomForest": {
+      "accuracy": 0.7617,
+      "precision": 0.6818,
+      "recall": 0.597,
+      "f1": 0.6359,
+      "roc_auc": 0.8249
+    },
+    "XGBoost": {
+      "accuracy": 0.7656,
+      "precision": 0.6818,
+      "recall": 0.6231,
+      "f1": 0.6499,
+      "roc_auc": 0.8254
+    },
+    "SoftVoting(RF+XGB)": {
+      "accuracy": 0.763,
+      "precision": 0.6797,
+      "recall": 0.6081,
+      "f1": 0.6415,
+      "roc_auc": 0.8283
+    }
+  }
+}

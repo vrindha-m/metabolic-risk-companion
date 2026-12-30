@@ -1,0 +1,34 @@
+{% extends "risk/base_page.html" %}
+{% block title %}History - Metabolic Risk Companion{% endblock %}
+{% block heading %}Your history{% endblock %}
+{% block content %}
+{% if db_error %}
+<div class="panel err"><h2>History is not set up yet</h2>
+  <p>Run <code>python manage.py migrate</code> and restart the server.</p></div>
+{% else %}
+<div class="panel">
+  <h2>Past calculations</h2>
+  {% if items %}
+  <table>
+    <tr><th>When</th><th>Score</th><th>Level</th><th>Heart</th><th>Diabetes</th><th></th></tr>
+    {% for a in items %}
+    <tr>
+      <td>{{ a.created|date:"d M Y, H:i" }}</td>
+      <td>{{ a.score|floatformat:3 }}</td>
+      <td><span class="badge {{ a.level }}">{{ a.level }}</span></td>
+      <td>{{ a.p_cvd }}%</td>
+      <td>{{ a.p_dia }}%</td>
+      <td><a href="{% url 'index' %}?{{ a.query }}">Open</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+  <form method="post" style="margin-top:14px">{% csrf_token %}
+    <button type="submit">Clear my history</button>
+  </form>
+  {% else %}
+  <p>Nothing here yet. Press <b>Calculate risk</b> on the dashboard and it will show up here.</p>
+  {% endif %}
+  <p class="note">Last 50 runs, visible only to your login. Saved in this demo's local database. Use demo or made-up values, not real patient data.</p>
+</div>
+{% endif %}
+{% endblock %}

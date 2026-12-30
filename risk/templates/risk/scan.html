@@ -1,0 +1,75 @@
+{% extends "risk/base_page.html" %}
+{% block title %}Scan report - Metabolic Risk Companion{% endblock %}
+{% block heading %}Scan a lab report{% endblock %}
+{% block content %}
+<div class="panel">
+  <h2>Upload a photo of your report</h2>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <p><input type="file" name="photo" accept="image/*" required></p>
+    <p class="note">Take the photo flat, in good light, with the whole page in view. It is read on this computer
+    and is not stored. On a phone you can pick the camera or the gallery.</p>
+    <button class="primary" type="submit">Read report</button>
+  </form>
+</div>
+
+{% if error %}<div class="panel err"><h2>Problem</h2><p>{{ error }}</p></div>{% endif %}
+
+{% if nothing %}
+<div class="panel err"><h2>No values found</h2>
+  <p>The scanner could not find age, blood pressure, glucose, cholesterol or similar values in this photo.
+  Try a sharper, straighter photo of the page with the results table, or enter the values on the dashboard by hand.</p></div>
+{% endif %}
+
+{% if report_fields %}
+<form method="get" action="{% url 'index' %}">
+<div class="panel">
+  <h2>Check what was read</h2>
+  <p><b>Scanners can misread digits. Correct anything that does not match your report</b>, then press Calculate risk.</p>
+  <table>
+    {% for f in report_fields %}
+    <tr><td>{{ f.label }}<br><span class="note">{{ f.group }}{% if f.hint %} ({{ f.hint }}){% endif %}</span></td>
+        <td><input name="{{ f.name }}" value="{{ f.value }}" inputmode="decimal" style="width:100%"></td></tr>
+    {% endfor %}
+  </table>
+  {% for n in notes %}<p class="note">{{ n }}</p>{% endfor %}
+</div>
+
+<div class="panel">
+  <h2>Not found in the report</h2>
+  <p>A blood test report does not have these (chest pain type, ECG, heart rate, scan results...).
+  Typical values from the training data are filled in. <b>Change them if you know the real values.</b></p>
+  <table>
+    {% for f in default_fields %}
+    <tr><td>{{ f.label }}<br><span class="note">{{ f.group }}{% if f.hint %} ({{ f.hint }}){% endif %}</span></td>
+        <td><input name="{{ f.name }}" value="{{ f.value }}" inputmode="decimal" style="width:100%"></td></tr>
+    {% endfor %}
+  </table>
+  <p class="note">The heart model relies most on vessels (ca), chest pain (cp) and thal result, which come from tests
+  outside a normal blood report. Without them the heart risk is only a rough estimate.</p>
+  <p style="margin-top:14px"><button class="primary" type="submit">Calculate risk</button></p>
+</div>
+</form>
+
+<div class="panel">
+  <h2>Where each value came from</h2>
+  <table>
+    <tr><th>Value</th><th>Number</th><th>Line read from the photo</th></tr>
+    {% for s in sources %}<tr><td>{{ s.key }}</td><td>{{ s.value }}{% if s.note %}<br><span class="note">{{ s.note }}</span>{% endif %}</td><td>{{ s.row }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{% if lines %}
+<div class="panel">
+  <details><summary>Text the scanner read</summary>
+    <pre style="white-space:pre-wrap;font-size:13px">{% for l in lines %}{{ l }}
+{% endfor %}</pre>
+  </details>
+</div>
+{% endif %}
+
+<div class="panel fine">
+  <p class="note">Optional extension. The scanner reads only a few common tests (age, sex, blood pressure, glucose,
+  cholesterol, HDL, triglycerides, BMI, insulin). Results are an estimate for learning, not medical advice.</p>
+</div>
+{% endblock %}

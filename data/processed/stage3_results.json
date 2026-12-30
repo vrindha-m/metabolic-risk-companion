@@ -1,0 +1,56 @@
+{
+  "CVD": {
+    "RandomForest": {
+      "accuracy": 0.8179,
+      "f1": 0.7909,
+      "roc_auc": 0.9033
+    },
+    "XGBoost": {
+      "accuracy": 0.8046,
+      "f1": 0.7757,
+      "roc_auc": 0.8822
+    },
+    "TabM": {
+      "accuracy": 0.7947,
+      "f1": 0.7669,
+      "roc_auc": 0.853
+    },
+    "MTL": {
+      "accuracy": 0.798,
+      "f1": 0.7715,
+      "roc_auc": 0.8429
+    },
+    "Ensemble(all4)": {
+      "accuracy": 0.8079,
+      "f1": 0.7803,
+      "roc_auc": 0.8924
+    }
+  },
+  "Diabetes": {
+    "RandomForest": {
+      "accuracy": 0.7617,
+      "f1": 0.6362,
+      "roc_auc": 0.8232
+    },
+    "XGBoost": {
+      "accuracy": 0.7656,
+      "f1": 0.6498,
+      "roc_auc": 0.825
+    },
+    "TabM": {
+      "accuracy": 0.7148,
+      "f1": 0.5922,
+      "roc_auc": 0.7726
+    },
+    "MTL": {
+      "accuracy": 0.7552,
+      "f1": 0.6255,
+      "roc_auc": 0.8073
+    },
+    "Ensemble(all4)": {
+      "accuracy": 0.7552,
+      "f1": 0.6328,
+      "roc_auc": 0.8207
+    }
+  }
+}

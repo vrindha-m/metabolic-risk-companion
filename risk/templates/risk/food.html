@@ -1,0 +1,64 @@
+{% extends "risk/base_page.html" %}
+{% block title %}Food photo - Metabolic Risk Companion{% endblock %}
+{% block heading %}Food photo{% endblock %}
+{% block content %}
+<div class="panel">
+  <h2>Recognise a dish</h2>
+  {% if available %}
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <p><input type="file" name="photo" accept="image/*" capture="environment" required></p>
+    <p class="note">On a phone this opens the camera. On a laptop it opens the file picker. Photos are not stored.</p>
+    <button class="primary" type="submit">Identify dish</button>
+  </form>
+  {% else %}
+  <p>The food model is not included in this copy of the project, so this page cannot classify photos.</p>
+  <p class="note">To enable it, run <code>python train_food.py</code> to create <code>data/food/food_cnn.pt</code>.</p>
+  {% endif %}
+</div>
+
+{% if error %}<div class="panel err"><h2>Problem</h2><p>{{ error }}</p></div>{% endif %}
+
+{% if preds %}
+<div class="panel">
+  <h2>{% if preds.0.sure %}Result: {{ preds.0.name }} ({{ preds.0.pct }}%){% else %}Not sure what this dish is{% endif %}</h2>
+  {% if not preds.0.sure %}<p>The photo may be unclear or the food may be unfamiliar. The closest guesses are below.</p>{% endif %}
+  <table>
+    <tr><th>Best guesses</th><th>Confidence</th></tr>
+    {% for p in preds %}
+    <tr><td>{{ p.name }}</td><td>{{ p.pct }}%<div class="bar"><div style="width:{{ p.pct }}%"></div></div></td></tr>
+    {% endfor %}
+  </table>
+  {% with top=preds.0 %}
+    {% if top.sure and top.nutrition %}
+    <h3>Nutrition per 100 g for {{ top.name }} (INDB average)</h3>
+    <table>
+      {% for lab, val in top.nutrition %}<tr><td>{{ lab }}</td><td>{{ val }}</td></tr>{% endfor %}
+    </table>
+    {% elif top.sure and top.has_table %}
+    <p class="note">No reliable nutrition values for {{ top.name }}.</p>
+    {% endif %}
+  {% endwith %}
+  <p class="note">The result can be wrong, especially for unclear photos or mixed meals.</p>
+</div>
+{% endif %}
+
+{% if preds.0.sure and preds.0.health %}
+<div class="panel">
+  <h2>Is it healthy? {{ preds.0.health.0 }}</h2>
+  <p>{{ preds.0.health.1 }}</p>
+  <h3>Better everyday choices for heart and sugar health</h3>
+  <ul>
+    <li>Vegetables and leafy greens (thoran, avial with little coconut oil)</li>
+    <li>Whole grains: matta rice in small portions, whole wheat, oats, ragi</li>
+    <li>Protein: dal, green gram, chickpeas, fish curry, egg, skinless chicken</li>
+    <li>Whole fruits instead of juice, and a few unsalted nuts</li>
+    <li>Cut down on fried food, sweets, sugary drinks and extra salt</li>
+  </ul>
+  <p class="note">General guidance only. If the dish name is wrong, ignore this. Ask a doctor or dietitian for a personal diet.</p>
+</div>
+{% endif %}
+
+<div class="panel fine">
+  <p class="note">Optional extension. Food names come from the pretrained CLIP model; a 25-dish model trained for this project (validation accuracy 0.893) is the fallback. It does not change the risk score. Educational demo, not dietary advice.</p>
+</div>
+{% endblock %}

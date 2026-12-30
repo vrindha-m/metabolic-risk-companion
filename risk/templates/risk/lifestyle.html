@@ -1,0 +1,99 @@
+{% extends "risk/base_page.html" %}
+{% block title %}Lifestyle and diet - Metabolic Risk Companion{% endblock %}
+{% block heading %}Lifestyle &amp; diet{% endblock %}
+{% block content %}
+<div class="panel fine">
+  <p class="note">Your food and lifestyle answers are used only for the tips on this page. They are <b>not inputs to the
+  risk models</b>, because the two training datasets contain no diet or lifestyle data. Nothing here changes your score.</p>
+</div>
+
+{% if error %}<div class="panel err"><h2>Problem</h2><p>{{ error }}</p></div>{% endif %}
+
+<div class="panel">
+  <h2>1. Food you ate today</h2>
+  {% if not diet_ok %}
+  <p>The food table (INDB) is not included in this copy of the project, so food lookup is switched off.</p>
+  <p class="note">To switch it on, put <code>INDB.xlsx</code> under <code>data\food\indb\</code> (the same file used by
+  <code>build_food_mapping.py</code>).</p>
+  {% else %}
+  <form method="get" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+    <input name="q" value="{{ q }}" placeholder="Search a food, e.g. idli, dal, chicken curry" style="flex:1;min-width:200px">
+    <button type="submit">Search</button>
+  </form>
+  {% if searched %}
+    {% if results %}
+    <table>
+      {% for r in results %}
+      <tr><td>{{ r }}</td>
+        <td style="width:230px"><form method="post" style="display:flex;gap:6px">{% csrf_token %}
+          <input type="hidden" name="action" value="add"><input type="hidden" name="name" value="{{ r }}">
+          <select name="grams" style="width:210px">
+            <option value="15">1 spoon (about 15 g)</option>
+            <option value="50">1 piece or slice (about 50 g)</option>
+            <option value="100" selected>1 small serving (about 100 g)</option>
+            <option value="150">1 cup or bowl (about 150 g)</option>
+            <option value="250">1 plate (about 250 g)</option>
+            <option value="400">1 large plate (about 400 g)</option>
+          </select>
+          <button type="submit">Add</button></form></td></tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="note">No food found for "{{ q }}". Try another word.</p>{% endif %}
+  {% endif %}
+
+  {% if rows %}
+  <h3>Today's log</h3>
+  <table>
+    <tr><th>Food</th><th>Healthy?</th><th>g</th>{% for l in nutrient_labels %}<th>{{ l }}</th>{% endfor %}<th></th></tr>
+    {% for r in rows %}
+    <tr><td>{{ r.name }}</td><td><b>{{ r.verdict }}</b></td><td>{{ r.grams|floatformat:"-1" }}</td>
+      {% for l, v in r.cells %}<td>{{ v|default_if_none:"-" }}</td>{% endfor %}
+      <td><form method="post">{% csrf_token %}<input type="hidden" name="action" value="remove">
+        <input type="hidden" name="index" value="{{ forloop.counter0 }}"><button type="submit">x</button></form></td></tr>
+    {% endfor %}
+    <tr><td><b>Total</b></td><td></td><td></td>{% for l, v in totals_list %}<td><b>{{ v|default_if_none:"-" }}</b></td>{% endfor %}<td></td></tr>
+  </table>
+  <p class="note">Portion weights are approximate. The rating is a rough rule based on fat, sugar and salt per 100 g, not medical advice.</p>
+  {% if missing %}<p class="note">The food table has no value for some items in: {{ missing|join:", " }}. Those are counted as 0.</p>{% endif %}
+  <form method="post" style="margin-top:10px">{% csrf_token %}<input type="hidden" name="action" value="clear">
+    <button type="submit">Clear today's log</button></form>
+  {% else %}
+  <p class="note">Search a food, choose a portion, and press Add. Values are per 100 g from the Indian Nutrient Databank, scaled to your amount.</p>
+  {% endif %}
+  {% endif %}
+</div>
+
+<div class="panel">
+  <h2>2. Lifestyle and history</h2>
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="advice">
+    <table>
+      <tr><td>Smoking</td><td><select name="smoking">
+        <option value="">-</option>
+        <option value="never" {% if answers.smoking == "never" %}selected{% endif %}>Never smoked</option>
+        <option value="former" {% if answers.smoking == "former" %}selected{% endif %}>Used to smoke</option>
+        <option value="current" {% if answers.smoking == "current" %}selected{% endif %}>Smoke now</option></select></td></tr>
+      <tr><td>Alcohol</td><td><select name="alcohol">
+        <option value="">-</option>
+        <option value="none" {% if answers.alcohol == "none" %}selected{% endif %}>None</option>
+        <option value="occasional" {% if answers.alcohol == "occasional" %}selected{% endif %}>Occasional</option>
+        <option value="regular" {% if answers.alcohol == "regular" %}selected{% endif %}>Regular</option></select></td></tr>
+      <tr><td>Physical activity (minutes a week)</td><td><input name="activity" value="{{ raw.activity }}" inputmode="decimal"></td></tr>
+      <tr><td>HbA1c (%), if you know it</td><td><input name="hba1c" value="{{ raw.hba1c }}" inputmode="decimal"></td></tr>
+      <tr><td>History of high blood pressure</td><td><input type="checkbox" name="hypertension" {% if answers.hypertension %}checked{% endif %}></td></tr>
+      <tr><td>History of heart disease</td><td><input type="checkbox" name="heart_disease" {% if answers.heart_disease %}checked{% endif %}></td></tr>
+    </table>
+    <p style="margin-top:12px"><button class="primary" type="submit">Get tips</button></p>
+  </form>
+</div>
+
+{% if advice %}
+<div class="panel">
+  <h2>Your tips</h2>
+  {% if advice.see_doctor %}<p style="color:var(--up);font-weight:600">Please talk to a doctor soon about the points marked below.</p>{% endif %}
+  {% for a in advice.items %}
+  <h3>{{ a.title }}</h3><p{% if a.urgent %} style="color:var(--up)"{% endif %}>{{ a.text }}</p>
+  {% empty %}<p>Fill in at least one answer above, or log some food.</p>{% endfor %}
+  <p class="note">General advice, not a diagnosis or treatment plan.</p>
+</div>
+{% endif %}
+{% endblock %}

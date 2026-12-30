@@ -1,0 +1,202 @@
+{
+  "diabetes": {
+    "n": 8965,
+    "positive": 0.1584,
+    "results": {
+      "clinical": {
+        "Logistic Regression": {
+          "auc": 0.7981,
+          "auc_sd": 0.0087,
+          "pr_auc": 0.4242,
+          "pr_auc_sd": 0.0252
+        },
+        "Random Forest": {
+          "auc": 0.8088,
+          "auc_sd": 0.0083,
+          "pr_auc": 0.4435,
+          "pr_auc_sd": 0.0263
+        },
+        "XGBoost": {
+          "auc": 0.8129,
+          "auc_sd": 0.0074,
+          "pr_auc": 0.448,
+          "pr_auc_sd": 0.025
+        }
+      },
+      "clinical+lifestyle": {
+        "Logistic Regression": {
+          "auc": 0.7988,
+          "auc_sd": 0.0087,
+          "pr_auc": 0.4254,
+          "pr_auc_sd": 0.0242
+        },
+        "Random Forest": {
+          "auc": 0.813,
+          "auc_sd": 0.0072,
+          "pr_auc": 0.4457,
+          "pr_auc_sd": 0.0249
+        },
+        "XGBoost": {
+          "auc": 0.816,
+          "auc_sd": 0.0072,
+          "pr_auc": 0.4491,
+          "pr_auc_sd": 0.0222
+        }
+      },
+      "clinical+lifestyle+diet": {
+        "Logistic Regression": {
+          "auc": 0.8016,
+          "auc_sd": 0.0085,
+          "pr_auc": 0.4329,
+          "pr_auc_sd": 0.0187
+        },
+        "Random Forest": {
+          "auc": 0.8161,
+          "auc_sd": 0.0091,
+          "pr_auc": 0.4516,
+          "pr_auc_sd": 0.0249
+        },
+        "XGBoost": {
+          "auc": 0.8194,
+          "auc_sd": 0.0082,
+          "pr_auc": 0.4597,
+          "pr_auc_sd": 0.0179
+        }
+      },
+      "clinical+lifestyle+diet+hba1c": {
+        "Logistic Regression": {
+          "auc": 0.9189,
+          "auc_sd": 0.004,
+          "pr_auc": 0.7509,
+          "pr_auc_sd": 0.0198
+        },
+        "Random Forest": {
+          "auc": 0.9314,
+          "auc_sd": 0.0052,
+          "pr_auc": 0.7814,
+          "pr_auc_sd": 0.0148
+        },
+        "XGBoost": {
+          "auc": 0.9344,
+          "auc_sd": 0.0032,
+          "pr_auc": 0.7877,
+          "pr_auc_sd": 0.014
+        }
+      }
+    },
+    "diet_auc_gain": {
+      "Logistic Regression": [
+        0.0028,
+        0.0012
+      ],
+      "Random Forest": [
+        0.003,
+        0.0037
+      ],
+      "XGBoost": [
+        0.0035,
+        0.0027
+      ]
+    }
+  },
+  "cvd": {
+    "n": 9179,
+    "positive": 0.1281,
+    "results": {
+      "clinical": {
+        "Logistic Regression": {
+          "auc": 0.8013,
+          "auc_sd": 0.0142,
+          "pr_auc": 0.3566,
+          "pr_auc_sd": 0.027
+        },
+        "Random Forest": {
+          "auc": 0.7992,
+          "auc_sd": 0.0108,
+          "pr_auc": 0.3448,
+          "pr_auc_sd": 0.0256
+        },
+        "XGBoost": {
+          "auc": 0.8013,
+          "auc_sd": 0.0138,
+          "pr_auc": 0.3442,
+          "pr_auc_sd": 0.0228
+        }
+      },
+      "clinical+lifestyle": {
+        "Logistic Regression": {
+          "auc": 0.8068,
+          "auc_sd": 0.0122,
+          "pr_auc": 0.3577,
+          "pr_auc_sd": 0.0219
+        },
+        "Random Forest": {
+          "auc": 0.8069,
+          "auc_sd": 0.0129,
+          "pr_auc": 0.3536,
+          "pr_auc_sd": 0.0254
+        },
+        "XGBoost": {
+          "auc": 0.8078,
+          "auc_sd": 0.0138,
+          "pr_auc": 0.3485,
+          "pr_auc_sd": 0.0222
+        }
+      },
+      "clinical+lifestyle+diet": {
+        "Logistic Regression": {
+          "auc": 0.8071,
+          "auc_sd": 0.0106,
+          "pr_auc": 0.3606,
+          "pr_auc_sd": 0.0169
+        },
+        "Random Forest": {
+          "auc": 0.8068,
+          "auc_sd": 0.0107,
+          "pr_auc": 0.3529,
+          "pr_auc_sd": 0.0248
+        },
+        "XGBoost": {
+          "auc": 0.8086,
+          "auc_sd": 0.0114,
+          "pr_auc": 0.3489,
+          "pr_auc_sd": 0.0187
+        }
+      },
+      "clinical+lifestyle+diet+hba1c": {
+        "Logistic Regression": {
+          "auc": 0.8093,
+          "auc_sd": 0.0116,
+          "pr_auc": 0.36,
+          "pr_auc_sd": 0.0194
+        },
+        "Random Forest": {
+          "auc": 0.8096,
+          "auc_sd": 0.0111,
+          "pr_auc": 0.3582,
+          "pr_auc_sd": 0.021
+        },
+        "XGBoost": {
+          "auc": 0.81,
+          "auc_sd": 0.013,
+          "pr_auc": 0.3515,
+          "pr_auc_sd": 0.0215
+        }
+      }
+    },
+    "diet_auc_gain": {
+      "Logistic Regression": [
+        0.0003,
+        0.0024
+      ],
+      "Random Forest": [
+        -0.0001,
+        0.0042
+      ],
+      "XGBoost": [
+        0.0008,
+        0.0029
+      ]
+    }
+  }
+}

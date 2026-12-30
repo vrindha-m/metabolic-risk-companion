@@ -1,7 +1,10 @@
-__pycache__/
-*.pyc
-.pytest_cache/
 venv/
+__pycache__/
+.pytest_cache/
+.cache/
+data/food/images/
 db.sqlite3
 .env
-data/food/
+*.bak
+*bak
+*.zip

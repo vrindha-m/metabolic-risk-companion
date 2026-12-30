@@ -1,0 +1,134 @@
+{
+  "overlap": {
+    "concepts": [
+      {
+        "concept": "age",
+        "cvd_feature": "age",
+        "dia_feature": "Age",
+        "cvd_share": 0.069,
+        "dia_share": 0.145,
+        "cvd_rank": 7,
+        "dia_rank": 3,
+        "in_top_k_both": false
+      },
+      {
+        "concept": "blood_pressure",
+        "cvd_feature": "trestbps",
+        "dia_feature": "BloodPressure",
+        "cvd_share": 0.03,
+        "dia_share": 0.053,
+        "cvd_rank": 11,
+        "dia_rank": 7,
+        "in_top_k_both": false
+      },
+      {
+        "concept": "glycaemia",
+        "cvd_feature": "fbs",
+        "dia_feature": "Glucose",
+        "cvd_share": 0.007,
+        "dia_share": 0.328,
+        "cvd_rank": 13,
+        "dia_rank": 1,
+        "in_top_k_both": false
+      }
+    ],
+    "k": 5,
+    "shared_concepts_share_of_total_importance": {
+      "cvd": 0.106,
+      "diabetes": 0.526
+    },
+    "top_features": {
+      "cvd": [
+        "ca",
+        "cp",
+        "thal",
+        "sex",
+        "oldpeak"
+      ],
+      "diabetes": [
+        "Glucose",
+        "BMI",
+        "Age",
+        "DiabetesPedigreeFunction",
+        "Insulin"
+      ]
+    }
+  },
+  "example_drivers": {
+    "cvd_drivers": [
+      {
+        "feature": "cp",
+        "value": 3.0,
+        "effect": "lowers risk",
+        "shap": -1.117
+      },
+      {
+        "feature": "ca",
+        "value": 0.0,
+        "effect": "lowers risk",
+        "shap": -1.06
+      },
+      {
+        "feature": "thal",
+        "value": 1.0,
+        "effect": "lowers risk",
+        "shap": -0.413
+      }
+    ],
+    "diabetes_drivers": [
+      {
+        "feature": "Age",
+        "value": 50.0,
+        "effect": "raises risk",
+        "shap": 0.693
+      },
+      {
+        "feature": "Glucose",
+        "value": 148.0,
+        "effect": "raises risk",
+        "shap": 0.594
+      },
+      {
+        "feature": "BMI",
+        "value": 33.6,
+        "effect": "raises risk",
+        "shap": 0.25
+      }
+    ]
+  },
+  "comorbidity_demo": [
+    {
+      "case": "low-risk example",
+      "score": 0.056,
+      "level": "low",
+      "components": {
+        "cvd": 0.1,
+        "dia": 0.08,
+        "interaction": 0.008,
+        "mets": 0.0
+      }
+    },
+    {
+      "case": "moderate example",
+      "score": 0.4,
+      "level": "moderate",
+      "components": {
+        "cvd": 0.45,
+        "dia": 0.4,
+        "interaction": 0.18,
+        "mets": 0.667
+      }
+    },
+    {
+      "case": "high-risk example",
+      "score": 0.815,
+      "level": "high",
+      "components": {
+        "cvd": 0.85,
+        "dia": 0.8,
+        "interaction": 0.68,
+        "mets": 1.0
+      }
+    }
+  ]
+}

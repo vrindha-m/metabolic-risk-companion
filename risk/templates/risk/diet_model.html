@@ -1,0 +1,19 @@
+{% extends "risk/base_page.html" %}
+{% block title %}Diet model - Metabolic Risk Companion{% endblock %}
+{% block heading %}Diet, lifestyle and HbA1c model{% endblock %}
+{% block content %}
+  {% if error %}<div class="panel err"><p>{{ error }}</p></div>{% endif %}
+  {% if results %}
+  <div class="panel"><h2>Result</h2>
+  <table>{% for name, pct in results %}<tr><td>{{ name }}</td><td><b>{{ pct }}%</b></td></tr>{% endfor %}</table></div>
+  {% endif %}
+  <form method="get" class="panel">
+    <h2>Your values</h2>
+    <div class="fields">{% for f in fields %}
+      <label>{{ f.label }}<input name="{{ f.name }}" value="{{ f.value }}" inputmode="decimal"></label>{% endfor %}
+    </div>
+    <p style="margin-top:18px"><button class="primary" type="submit">Calculate</button></p>
+  </form>
+  <p class="note">Trained on NHANES (US adults). Shows the chance of already having a diagnosis, not of getting
+  one later. Separate from the main score. Not medical advice.</p>
+{% endblock %}

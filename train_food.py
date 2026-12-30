@@ -21,9 +21,9 @@ from sklearn.metrics import classification_report
 from torchvision import datasets, models, transforms
 
 SEED = 42
-EPOCHS = 5
+EPOCHS = 10
 BATCH = 64
-IMG = 128
+IMG = 224
 ROOT = Path("C:/food_images")
 OUT = Path("data/food")
 
@@ -34,7 +34,7 @@ torch.set_num_threads(max(1, torch.get_num_threads()))
 
 mean, std = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
 train_tf = transforms.Compose([
-    transforms.Resize((IMG, IMG)),
+    transforms.RandomResizedCrop(IMG, scale=(0.5, 1.0)),
     transforms.RandomHorizontalFlip(),
     transforms.RandomRotation(10),
     transforms.ColorJitter(0.2, 0.2, 0.2),
@@ -107,3 +107,4 @@ torch.save(model.state_dict(), OUT / "food_cnn.pt")
 }, indent=2))
 print(f"\nBest valid acc {acc:.4f}, macro F1 {report['macro avg']['f1-score']:.4f}")
 print("Saved food_cnn.pt, class_names.json, food_cnn_results.json in data/food/")
+

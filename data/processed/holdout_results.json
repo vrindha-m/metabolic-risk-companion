@@ -1,0 +1,187 @@
+{
+  "CVD": {
+    "Logistic Regression": {
+      "cv": {
+        "accuracy": {
+          "mean": 0.8217,
+          "sd": 0.0155
+        },
+        "f1": {
+          "mean": 0.7953,
+          "sd": 0.0161
+        },
+        "roc_auc": {
+          "mean": 0.8959,
+          "sd": 0.0174
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.823,
+          "sd": 0.0243
+        },
+        "f1": {
+          "mean": 0.7971,
+          "sd": 0.0237
+        },
+        "roc_auc": {
+          "mean": 0.9043,
+          "sd": 0.0272
+        }
+      }
+    },
+    "Random Forest": {
+      "cv": {
+        "accuracy": {
+          "mean": 0.8042,
+          "sd": 0.0203
+        },
+        "f1": {
+          "mean": 0.7765,
+          "sd": 0.0258
+        },
+        "roc_auc": {
+          "mean": 0.896,
+          "sd": 0.0157
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.8164,
+          "sd": 0.0315
+        },
+        "f1": {
+          "mean": 0.7954,
+          "sd": 0.032
+        },
+        "roc_auc": {
+          "mean": 0.911,
+          "sd": 0.0265
+        }
+      }
+    },
+    "XGBoost": {
+      "cv": {
+        "accuracy": {
+          "mean": 0.8017,
+          "sd": 0.0182
+        },
+        "f1": {
+          "mean": 0.7723,
+          "sd": 0.0247
+        },
+        "roc_auc": {
+          "mean": 0.8832,
+          "sd": 0.0191
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.7869,
+          "sd": 0.0418
+        },
+        "f1": {
+          "mean": 0.7593,
+          "sd": 0.0382
+        },
+        "roc_auc": {
+          "mean": 0.8727,
+          "sd": 0.0349
+        }
+      }
+    }
+  },
+  "Diabetes": {
+    "Logistic Regression": {
+      "cv": {
+        "accuracy": {
+          "mean": 0.7717,
+          "sd": 0.0086
+        },
+        "f1": {
+          "mean": 0.6336,
+          "sd": 0.0138
+        },
+        "roc_auc": {
+          "mean": 0.8404,
+          "sd": 0.0078
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.7494,
+          "sd": 0.0198
+        },
+        "f1": {
+          "mean": 0.5934,
+          "sd": 0.0213
+        },
+        "roc_auc": {
+          "mean": 0.8255,
+          "sd": 0.0328
+        }
+      }
+    },
+    "Random Forest": {
+      "cv": {
+        "accuracy": {
+          "mean": 0.7655,
+          "sd": 0.0132
+        },
+        "f1": {
+          "mean": 0.6406,
+          "sd": 0.0201
+        },
+        "roc_auc": {
+          "mean": 0.831,
+          "sd": 0.0107
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.7494,
+          "sd": 0.0246
+        },
+        "f1": {
+          "mean": 0.6154,
+          "sd": 0.0382
+        },
+        "roc_auc": {
+          "mean": 0.8129,
+          "sd": 0.0307
+        }
+      }
+    },
+    "XGBoost": {
+      "cv": {
+        "accuracy": {
+          "mean": 0.7511,
+          "sd": 0.008
+        },
+        "f1": {
+          "mean": 0.6306,
+          "sd": 0.0081
+        },
+        "roc_auc": {
+          "mean": 0.8266,
+          "sd": 0.01
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.7455,
+          "sd": 0.0455
+        },
+        "f1": {
+          "mean": 0.6305,
+          "sd": 0.0429
+        },
+        "roc_auc": {
+          "mean": 0.809,
+          "sd": 0.0277
+        }
+      }
+    }
+  },
+  "protocol": "stratified 80/20 hold-out, 5-fold stratified CV on the training part, seeds [0, 1, 2, 3, 4]"
+}
